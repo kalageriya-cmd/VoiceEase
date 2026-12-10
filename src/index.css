@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-voice-wave {
+  animation: voiceWave 1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-voice-wave,
+  .animate-pulse-ring,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* High-Contrast Accessibility Mode (toggled via html.high-contrast) */
+html.high-contrast body,
+html.high-contrast .bg-slate-50,
+html.high-contrast .bg-slate-50\/60,
+html.high-contrast .bg-slate-50\/70,
+html.high-contrast .bg-slate-50\/80,
+html.high-contrast .bg-slate-50\/90,
+html.high-contrast .bg-slate-100,
+html.high-contrast .bg-white\/85 {
+  background-color: #ffffff !important;
+}
+
+html.high-contrast .text-slate-400,
+html.high-contrast .text-slate-500,
+html.high-contrast .text-slate-600,
+html.high-contrast .text-slate-700,
+html.high-contrast .text-slate-800,
+html.high-contrast .text-slate-900 {
+  color: #000000 !important;
+}
+
+html.high-contrast .text-indigo-600,
+html.high-contrast .text-indigo-700,
+html.high-contrast .text-teal-600 {
+  color: #1e1b4b !important;
+}
+
+html.high-contrast .border-slate-100,
+html.high-contrast .border-slate-200,
+html.high-contrast .border-slate-200\/70,
+html.high-contrast .border-slate-200\/80,
+html.high-contrast .border-slate-200\/90,
+html.high-contrast .border-indigo-100,
+html.high-contrast .border-indigo-200 {
+  border-color: #0f172a !important;
+}
+
+html.high-contrast .bg-indigo-600,
+html.high-contrast .bg-gradient-to-br {
+  background-image: none !important;
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast .bg-indigo-600 *,
+html.high-contrast .bg-gradient-to-br * {
+  color: #ffffff !important;
+}
+
+html.high-contrast .bg-indigo-600 a,
+html.high-contrast .bg-gradient-to-br a,
+html.high-contrast .bg-gradient-to-br button.bg-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html.high-contrast .bg-gradient-to-br button.bg-white * {
+  color: #000000 !important;
+}
+
+html.high-contrast .bg-indigo-50,
+html.high-contrast .bg-indigo-50\/70,
+html.high-contrast .bg-teal-50,
+html.high-contrast .bg-sky-50,
+html.high-contrast .bg-violet-50,
+html.high-contrast .bg-emerald-50 {
+  background-color: #f8fafc !important;
+  border: 1.5px solid #0f172a !important;
+  color: #000000 !important;
+}
+
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #0f172a !important;
+}
+
+html.high-contrast ::placeholder {
+  color: #334155 !important;
+  opacity: 1;
+}
+
+html.high-contrast :focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px #facc15 !important;
+}
